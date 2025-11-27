@@ -1381,6 +1381,7 @@
             "updates": "[%key:ui::panel::config::updates::caption%]",
             "hardware": "[%key:ui::panel::config::hardware::caption%]",
             "storage": "[%key:ui::panel::config::storage::caption%]",
+            "database": "[%key:ui::panel::config::database::caption%]",
             "general": "[%key:ui::panel::config::core::caption%]",
             "backups": "[%key:ui::panel::config::backup::caption%]",
             "backup": "[%key:ui::panel::config::backup::caption%]",
@@ -7077,6 +7078,31 @@
               "not_recomeded_cifs_version": "The selected CIFS version is not recommended to use, you should only use this if you have problems with auto and your server does not support version 2.1 or newer"
             }
           }
+        },
+        "database": {
+          "caption": "Database",
+          "description": "Manage entity recording and database usage",
+          "entity_usage": "Entity disk usage",
+          "entity_usage_description": "View which entities use the most database storage and manage recording exclusions.",
+          "loading_usage": "Loading entity disk usage. This may take a moment for large databases...",
+          "no_entities": "No entity usage data available.",
+          "last_updated": "Last updated: {time}",
+          "total_usage": "Total: {size} across {count} entities",
+          "column_entity": "Entity",
+          "column_states": "State changes",
+          "column_size": "Disk usage",
+          "column_recording": "Recording",
+          "enable_recording": "Enable recording for this entity",
+          "disable_recording": "Disable recording for this entity",
+          "yaml_exclusion": "This entity is excluded via YAML configuration",
+          "confirm_exclude_title": "Exclude from recording?",
+          "confirm_exclude_text": "New state changes for {entity_id} will not be recorded. Existing history will be preserved.",
+          "confirm_exclude": "Exclude",
+          "recording_enabled": "Recording enabled for {entity_id}",
+          "recording_disabled": "Recording disabled for {entity_id}",
+          "load_error": "Failed to load database usage information",
+          "update_error": "Failed to update entity exclusion",
+          "exclusion_info": "Excluding entities from recording prevents new state changes from being saved. This takes effect immediately without restarting Home Assistant. Existing history is preserved."
         },
         "system_health": {
           "caption": "System health",

@@ -369,3 +369,48 @@ export const isExternalStatistic = (statisticsId: string): boolean =>
 
 export const updateStatisticsIssues = (hass: HomeAssistant) =>
   hass.callWS<undefined>({ type: "recorder/update_statistics_issues" });
+
+// Entity disk usage info from recorder
+export interface EntityDiskUsage {
+  entity_id: string;
+  state_count: number;
+  estimated_bytes: number;
+}
+
+// Entity exclusions response from backend
+// exclusions: Record of entity_id -> "yaml" or entity_ids from YAML config
+// storage_exclusions: Array of entity_ids excluded via storage/UI
+export interface EntityExclusionsResponse {
+  exclusions: Record<string, string>;
+  storage_exclusions: string[];
+}
+
+// Get entity disk usage statistics (returns array directly)
+export const getEntityDiskUsage = (
+  hass: HomeAssistant,
+  limit?: number
+): Promise<EntityDiskUsage[]> =>
+  hass.callWS({
+    type: "recorder/get_entity_disk_usage",
+    ...(limit !== undefined && { limit }),
+  });
+
+// Get current entity exclusions
+export const getEntityExclusions = (
+  hass: HomeAssistant
+): Promise<EntityExclusionsResponse> =>
+  hass.callWS({
+    type: "recorder/get_entity_exclusions",
+  });
+
+// Update entity exclusions (add or remove)
+export const updateEntityExclusions = (
+  hass: HomeAssistant,
+  add?: string[],
+  remove?: string[]
+): Promise<{ success: boolean }> =>
+  hass.callWS({
+    type: "recorder/update_entity_exclusions",
+    ...(add?.length && { add }),
+    ...(remove?.length && { remove }),
+  });

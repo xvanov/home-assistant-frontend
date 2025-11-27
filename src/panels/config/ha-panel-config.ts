@@ -366,6 +366,13 @@ export const configSections: Record<string, PageNavigation[]> = {
       component: "hassio",
     },
     {
+      path: "/config/database",
+      translationKey: "database",
+      iconPath: mdiDatabase,
+      iconColor: "#7B1FA2",
+      component: "recorder",
+    },
+    {
       path: "/config/hardware",
       translationKey: "hardware",
       iconPath: mdiMemory,
@@ -522,6 +529,10 @@ class HaPanelConfig extends SubscribeMixin(HassRouterPage) {
       storage: {
         tag: "ha-config-section-storage",
         load: () => import("./storage/ha-config-section-storage"),
+      },
+      database: {
+        tag: "ha-config-database",
+        load: () => import("./database/ha-config-database"),
       },
       updates: {
         tag: "ha-config-section-updates",
